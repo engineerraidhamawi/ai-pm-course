@@ -1,41 +1,12 @@
+import {current,deny,instructor} from '@/lib/access'
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { sendWelcomeEmail } from "@/lib/email";
 
-export async function POST(req: NextRequest) {
-  try {
-    const body = await req.json();
-    const name = String(body?.name ?? "").trim();
-    const email = String(body?.email ?? "").trim().toLowerCase();
-
-    if (!name || !email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-      return NextResponse.json(
-        { error: "Valid name and email are required." },
-        { status: 400 },
-      );
-    }
-
-    const student = await db.student.upsert({
-      where: { email },
-      update: { name },
-      create: { name, email },
-    });
-
-    // Send welcome email (only if this is a new student)
-    const isNewStudent = Date.now() - new Date(student.createdAt).getTime() < 60000;
-    if (isNewStudent) {
-      await sendWelcomeEmail(name, email);
-    }
-
-    return NextResponse.json({ student });
-  } catch (e) {
-    console.error("[POST /api/students] error", e);
-    return NextResponse.json({ error: "Internal server error" }, { status: 500 });
-  }
-}
-
+export async function POST(){return deny()}
 // BULK ADD — accepts an array of {name, email} objects
 export async function PUT(req: NextRequest) {
+  if(!instructor(req))return deny()
   try {
     const body = await req.json();
     const students = body?.students as Array<{ name: string; email: string }>;
@@ -91,6 +62,7 @@ export async function PUT(req: NextRequest) {
 export async function GET(req: NextRequest) {
   try {
     const email = req.nextUrl.searchParams.get("email")?.trim().toLowerCase();
+    if(!email||email!==(await current(req))?.email)return deny()
     if (!email) {
       return NextResponse.json({ error: "email is required" }, { status: 400 });
     }
@@ -113,6 +85,7 @@ export async function PATCH(req: NextRequest) {
   try {
     const body = await req.json();
     const studentId = String(body?.studentId ?? "").trim();
+    if(!studentId||studentId!==(await current(req))?.id)return deny()
     const lastVisitedModule = String(body?.lastVisitedModule ?? "").trim();
 
     if (!studentId || !lastVisitedModule) {
@@ -136,6 +109,7 @@ export async function PATCH(req: NextRequest) {
 
 // DELETE — delete a single student by ID (via query param) or bulk delete via body
 export async function DELETE(req: NextRequest) {
+  if(!instructor(req))return deny()
   try {
     // Single delete via query param
     const studentId = req.nextUrl.searchParams.get("studentId")?.trim();

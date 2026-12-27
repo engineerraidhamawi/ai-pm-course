@@ -1,12 +1,12 @@
 import { Resend } from "resend";
 
-const resend = new Resend(process.env.RESEND_API_KEY);
+
 
 const FROM_EMAIL = "AI-Powered PM Course <onboarding@resend.dev>";
 
 export async function sendWelcomeEmail(studentName: string, studentEmail: string) {
   try {
-    const { data, error } = await resend.emails.send({
+    const { data, error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
       from: FROM_EMAIL,
       to: studentEmail,
       subject: `Welcome to AI-Powered Project Management, ${studentName}! 🎓`,
@@ -58,7 +58,7 @@ export async function sendWelcomeEmail(studentName: string, studentEmail: string
 
 export async function sendCompletionEmail(studentName: string, studentEmail: string) {
   try {
-    const { data, error } = await resend.emails.send({
+    const { data, error } = await new Resend(process.env.RESEND_API_KEY).emails.send({
       from: FROM_EMAIL,
       to: studentEmail,
       subject: `🎉 Congratulations! You've completed the course, ${studentName}!`,

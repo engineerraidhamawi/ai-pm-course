@@ -1,7 +1,9 @@
+import {current,deny,instructor} from '@/lib/access'
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 
 export async function GET(req: NextRequest) {
+  if(!instructor(req))return deny()
   try {
     // Check for instructor password
     const expectedKey = process.env.INSTRUCTOR_KEY;

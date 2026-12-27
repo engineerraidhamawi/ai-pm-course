@@ -1,3 +1,4 @@
+import {current,deny,instructor} from '@/lib/access'
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 import { sendCompletionEmail } from "@/lib/email";
@@ -13,6 +14,7 @@ function normaliseStatus(s: unknown): Status {
 export async function GET(req: NextRequest) {
   try {
     const studentId = req.nextUrl.searchParams.get("studentId")?.trim();
+    if(!studentId||studentId!==(await current(req))?.id)return deny()
     if (!studentId) {
       return NextResponse.json({ error: "studentId is required" }, { status: 400 });
     }
@@ -28,6 +30,7 @@ export async function PUT(req: NextRequest) {
   try {
     const body = await req.json();
     const studentId = String(body?.studentId ?? "").trim();
+    if(!studentId||studentId!==(await current(req))?.id)return deny()
     const moduleId = String(body?.moduleId ?? "").trim();
     const status = normaliseStatus(body?.status);
     const percent = Math.max(0, Math.min(100, Number(body?.percent ?? 0) || 0));
@@ -84,6 +87,7 @@ export async function PUT(req: NextRequest) {
 export async function DELETE(req: NextRequest) {
   try {
     const studentId = req.nextUrl.searchParams.get("studentId")?.trim();
+    if(!studentId||studentId!==(await current(req))?.id)return deny()
     const moduleId = req.nextUrl.searchParams.get("moduleId")?.trim();
     if (!studentId || !moduleId) {
       return NextResponse.json(

@@ -1,3 +1,4 @@
+import {current,deny,instructor} from '@/lib/access'
 import { NextRequest, NextResponse } from "next/server";
 import { db } from "@/lib/db";
 
@@ -5,6 +6,7 @@ import { db } from "@/lib/db";
 export async function GET(req: NextRequest) {
   try {
     const studentId = req.nextUrl.searchParams.get("studentId")?.trim();
+    if(!studentId||studentId!==(await current(req))?.id)return deny()
     const moduleId = req.nextUrl.searchParams.get("moduleId")?.trim();
 
     if (!studentId || !moduleId) {
@@ -30,6 +32,7 @@ export async function PUT(req: NextRequest) {
   try {
     const body = await req.json();
     const studentId = String(body?.studentId ?? "").trim();
+    if(!studentId||studentId!==(await current(req))?.id)return deny()
     const moduleId = String(body?.moduleId ?? "").trim();
     const content = String(body?.content ?? "");
 
