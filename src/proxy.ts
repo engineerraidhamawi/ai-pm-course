@@ -5,7 +5,7 @@ export async function proxy(req:NextRequest){
   const next=()=>{const res=NextResponse.next();res.headers.set('Cache-Control','private, no-store');return res}
   if(p.startsWith('/_next/static/')||['/course-logo.png','/favicon.ico','/welcome'].includes(p))return next()
   const api=p.startsWith('/api/')
-  if(process.env.VERCEL_ENV==='preview')return api?deny(503):NextResponse.redirect(new URL('/welcome',req.url))
+  if(process.env.VERCEL_ENV!=='production' && !(process.env.INTAKE_DEV==='1' && process.env.DATABASE_URL && new URL(process.env.DATABASE_URL).hostname==='127.0.0.1'))return api?deny(503):NextResponse.redirect(new URL('/welcome',req.url))
   if(!['GET','HEAD'].includes(req.method)&&req.headers.get('origin')!==req.nextUrl.protocol+'//'+req.headers.get('host'))return deny()
   if(p==='/api/access')return next()
   if(api){

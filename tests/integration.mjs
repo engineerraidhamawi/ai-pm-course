@@ -1,3 +1,4 @@
+import {execFileSync} from 'node:child_process'
 import assert from 'node:assert/strict'
 import {spawn} from 'node:child_process'
 import {setTimeout as pause} from 'node:timers/promises'
@@ -17,7 +18,11 @@ try{
  const email='student@example.invalid',password=randomUUID(),name='Sample'
  const old=await db.student.create({data:{email,name}})
  await db.progress.create({data:{studentId:old.id,moduleId:'sample',percent:45}})
+ for(let i=0;i<2;i++)execFileSync(process.execPath,['scripts/access-schema.mjs'],{stdio:'inherit'})
+ assert.equal((await db.student.findUnique({where:{email}})).id,old.id)
+ assert.equal((await db.progress.findFirst()).percent,45)
  const invite={action:'invite',email,name}
+ assert.equal((await fetch(origin+'/pmp-test',{redirect:'manual'})).status,307)
  await call('students',{email,name},401)
  await call('access',invite,403)
  const code=(await (await call('access',invite,200,'',true)).json()).code
@@ -29,6 +34,12 @@ try{
  const cookie=r.headers.get('set-cookie').split(';')[0]
  await call('access',activation,401)
  await call('dashboard',undefined,403,cookie)
+ await call('students',{students:[{name,email}]},403,cookie,false,'PUT')
+ await call('students?studentId='+old.id,undefined,403,cookie,false,'DELETE')
+ await call('access',{...invite,action:'reset'},403,cookie)
+ await call('access',{...invite,action:'revoke'},403,cookie)
+ await call('notes',{studentId:old.id,moduleId:'sample',content:'test note'},200,cookie,false,'PUT')
+ await call('notes?studentId='+old.id+'&moduleId=sample',undefined,200,cookie)
  await call('dashboard',undefined,200,'',true)
  await call('students',{email,name},403,cookie)
  await call('students?email=other@example.invalid',undefined,403,cookie)

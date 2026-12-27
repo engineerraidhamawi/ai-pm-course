@@ -34,7 +34,7 @@ export default function Welcome(){
  <button disabled={busy} className="bg-teal-800 text-white rounded p-2">{busy?'…':names[mode]}</button>
  </form>
  <p role="status" className="break-all text-sm">{status}</p>
- <div className="flex gap-4 text-sm text-teal-800"><button onClick={()=>change(mode==='login'?'activate':'login')}>{mode==='login'?names.activate:names.login}</button>
+ <div className="flex gap-4 text-sm text-teal-800"><button disabled={busy} onClick={()=>change(mode==='login'?'activate':'login')}>{mode==='login'?names.activate:names.login}</button>
  <a href="mailto:engineer.raid.hamawi@gmail.com?subject=AI-PMP%20activation">Request access ↗</a></div>
  <details><summary>Instructor tools</summary><div className="grid gap-2 mt-2">{['invite','reset','revoke','dashboard'].map(m=><button key={m} disabled={busy} onClick={()=>change(m)}>{names[m]}</button>)}</div></details>
  </section></main>

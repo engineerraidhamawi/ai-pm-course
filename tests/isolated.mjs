@@ -28,6 +28,8 @@ const server=spawn(pg.postgres,['-D',tmp+'/pg','-h','127.0.0.1','-p','55321'],op
 try {
   await pause(1500)
   const run={env:{...env,DATABASE_URL:'postgresql://synthetic:'+password+'@127.0.0.1:55321/intake_test',INTAKE_DEV:'1'},stdio:'inherit'}
-  execFileSync('node_modules/.bin/prisma',['db','push','--skip-generate'],run)
+  const original=readFileSync('prisma/schema.prisma','utf8').split('model AcademyAccess')[0].replace(/^.*access AcademyAccess.*$/m,'')
+  writeFileSync(tmp+'/original.prisma',original)
+  execFileSync('node_modules/.bin/prisma',['db','push','--skip-generate','--schema',tmp+'/original.prisma'],run)
   execFileSync(process.execPath,['tests/integration.mjs'],{...run,timeout:245000})
 } finally {server.kill('SIGINT')}
