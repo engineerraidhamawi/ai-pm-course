@@ -54,6 +54,7 @@ export const useSession = create<SessionState>()(
     {
       name: "ai-pm-course-session",
       skipHydration: true,
+      partialize:()=>({}),
     },
   ),
 );
@@ -61,7 +62,7 @@ export const useSession = create<SessionState>()(
 export function useHydrated() {
   const [hydrated, setHydrated] = useState(false);
   useEffect(() => {
-    useSession.persist.rehydrate();
+    localStorage.removeItem('ai-pm-course-session')
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setHydrated(true);
   }, []);

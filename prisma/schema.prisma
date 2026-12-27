@@ -17,6 +17,7 @@ model Student {
   progress          Progress[]
   notes             Note[]
   feedback          Feedback[]
+  access AcademyAccess?
 }
 
 model Progress {
@@ -61,4 +62,15 @@ model Feedback {
 
   @@unique([studentId, moduleId])
   @@index([studentId])
+}
+model AcademyAccess {
+  studentId String @id
+  student Student @relation(fields:[studentId],references:[id],onDelete:Cascade)
+  invite String?
+  inviteUntil DateTime?
+  passwordHash String?
+  sessionDigest String? @unique
+  sessionUntil DateTime?
+  failures Int @default(0)
+  lockedUntil DateTime?
 }

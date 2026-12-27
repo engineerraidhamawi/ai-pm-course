@@ -28,7 +28,21 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 type View = "catalog" | "reader" | "dashboard" | "certificate" | "my-progress";
 
-export default function Home() {
+export default function Home(){
+  const [ready,setReady]=useState(false)
+  useEffect(()=>{
+    fetch('/api/access',{cache:'no-store'}).then(async r=>{
+      if(!r.ok)throw Error()
+      useSession.getState().setStudent((await r.json()).student)
+      setReady(true)
+    }).catch(()=>location.replace('/welcome'))
+    const reload=(e:PageTransitionEvent)=>{if(e.persisted)location.reload()}
+    window.addEventListener('pageshow',reload)
+    return ()=>window.removeEventListener('pageshow',reload)
+  },[])
+  return ready?<Course/>:<p role="status">Loading…</p>
+}
+function Course() {
   const hydrated = useHydrated();
   const { student, progress, clear } = useSession();
   const [view, setView] = useState<View>("catalog");
@@ -98,7 +112,10 @@ export default function Home() {
     if (typeof window !== "undefined") window.scrollTo({ top: 0, behavior: "auto" });
   }
 
-  function signOut() {
+  async function signOut(){
+    const res=await fetch('/api/access',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'logout'})}).catch(()=>null)
+    if(!res?.ok){notify('Sign out failed. Please retry.');return}
+    location.replace('/welcome')
     clear();
     setView("catalog");
     notify("You have been signed out.");
