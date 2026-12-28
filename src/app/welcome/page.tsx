@@ -7,8 +7,8 @@ export default function Welcome(){
  const names:Record<string,string>={login:'Log in',activate:'Activate account',invite:'Approve student',reset:'Reset access',revoke:'Revoke access',dashboard:'Instructor dashboard'}
  function change(next:string){say('');set(next)}
  if(mode==='dashboard')return <InstructorDashboard onBack={()=>change('login')}/>
- return <main className="min-h-screen bg-slate-950 text-slate-900 px-4 py-10">
- <section className="max-w-md mx-auto p-6 rounded-2xl bg-white space-y-4">
+ return <main className="min-h-screen bg-slate-950 text-slate-900 px-4 py-5">
+ <section className="max-w-md mx-auto p-4 rounded-2xl bg-white space-y-4">
  <a href="https://hamawi.org" className="text-sm text-teal-800">Dr. Hamawi · AI-PMP</a>
  <h1 className="text-2xl font-bold">{names[mode]}</h1>
  <p className="text-sm">{admin?'Verify the student’s identity and email before issuing access. Send codes privately to the verified address only.':'Existing learners keep their progress. First visit here? Request a code using your original course email.'}</p>

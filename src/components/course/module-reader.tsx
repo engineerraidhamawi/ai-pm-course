@@ -187,7 +187,7 @@ export function ModuleReader({
       </div>
 
       {/* Module header */}
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
         <div className="flex items-start gap-4">
           <div className="grid h-12 w-12 flex-none place-items-center rounded-xl bg-gradient-to-br from-indigo-500 to-sky-500 text-lg font-bold text-white shadow">
             {isIntroduction ? "★" : module.number}
@@ -240,11 +240,11 @@ export function ModuleReader({
       </div>
 
       {/* Main content + Notes sidebar layout */}
-      <div className="mt-6 flex gap-6">
+      <div className="mt-4 flex gap-4">
         {/* Main content */}
         <div className={cn("min-w-0 flex-1", notesOpen && "hidden lg:block")}>
           {module.outcomes.length > 0 && (
-            <div className="mb-6 rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
+            <div className="mb-4 rounded-2xl border border-emerald-200 bg-emerald-50 p-5">
               <h3 className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-emerald-700">
                 <GraduationCap className="h-4 w-4" />
                 Learning Outcomes
@@ -255,7 +255,7 @@ export function ModuleReader({
             </div>
           )}
 
-          <div id="module-content" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm sm:p-8">
+          <div id="module-content" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm p-4">
             <ContentRenderer blocks={filteredContent} />
           </div>
 
@@ -264,7 +264,7 @@ export function ModuleReader({
           )}
 
           {module.keyTakeaways.length > 0 && (
-            <div className="mt-6 rounded-2xl border border-amber-200 bg-amber-50/50 p-5">
+            <div className="mt-4 rounded-2xl border border-amber-200 bg-amber-50/50 p-5">
               <h3 className="mb-3 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-amber-700">
                 <Lightbulb className="h-4 w-4" />
                 Key Takeaways
@@ -276,7 +276,7 @@ export function ModuleReader({
           )}
 
           {module.instructorNote && (
-            <div className="mt-6 rounded-2xl border border-violet-200 bg-violet-50/50 p-5">
+            <div className="mt-4 rounded-2xl border border-violet-200 bg-violet-50/50 p-5">
               <h3 className="mb-2 flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-violet-700">
                 <GraduationCap className="h-4 w-4" />
                 Instructor Note
@@ -286,7 +286,7 @@ export function ModuleReader({
           )}
 
           {!isIntroduction && (
-            <div className="no-print mt-8 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="no-print mt-4 flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="flex items-center gap-3">
                 {status === "completed" ? (
                   <>
@@ -348,7 +348,7 @@ export function ModuleReader({
           )}
 
           {!isIntroduction && (
-            <div className="no-print mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="no-print mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2">
               {prevModule ? (
                 <button
                   onClick={() => onNavigate(prevModule.id)}

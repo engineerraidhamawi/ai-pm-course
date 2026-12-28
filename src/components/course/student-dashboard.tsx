@@ -34,10 +34,10 @@ export function StudentDashboard({ student, modules, progress, onBack, onNavigat
         Back to course
       </button>
 
-      <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
         <div className="flex flex-wrap items-start justify-between gap-4">
           <div>
-            <h1 className="text-2xl font-bold text-slate-900 sm:text-3xl">My Progress</h1>
+            <h1 className="text-2xl font-bold text-slate-900 text-2xl">My Progress</h1>
             <p className="mt-1 text-sm text-slate-500">Welcome back, {student.name}!</p>
           </div>
           {overallPct === 100 && (
@@ -48,7 +48,7 @@ export function StudentDashboard({ student, modules, progress, onBack, onNavigat
           )}
         </div>
 
-        <div className="mt-6">
+        <div className="mt-4">
           <div className="mb-2 flex items-center justify-between text-xs">
             <span className="font-semibold uppercase tracking-wider text-slate-500">Overall Completion</span>
             <span className="font-bold text-slate-700">{completedCount}/{totalModules} · {overallPct}%</span>
@@ -56,7 +56,7 @@ export function StudentDashboard({ student, modules, progress, onBack, onNavigat
           <Progress value={overallPct} className="h-3" />
         </div>
 
-        <div className="mt-6 grid grid-cols-3 gap-3 text-center">
+        <div className="mt-4 grid grid-cols-3 gap-3 text-center">
           <div className="rounded-xl bg-emerald-50 p-3">
             <div className="text-2xl font-bold text-emerald-600">{completedCount}</div>
             <div className="text-xs text-slate-500">Completed</div>
@@ -73,7 +73,7 @@ export function StudentDashboard({ student, modules, progress, onBack, onNavigat
       </div>
 
       {/* Module Breakdown */}
-      <div className="mt-6 space-y-3">
+      <div className="mt-4 space-y-3">
         <h2 className="text-lg font-bold text-slate-900">Module Breakdown</h2>
         {modules.map((m) => {
           const p = progress[m.id];
@@ -108,7 +108,7 @@ export function StudentDashboard({ student, modules, progress, onBack, onNavigat
       </div>
 
       {/* Social Sharing */}
-      <div className="mt-8 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <h3 className="mb-3 text-sm font-bold text-slate-900">Share your progress</h3>
         <ShareButtons 
           title={`I've completed ${overallPct}% of the AI-Powered Project Management course!`} 

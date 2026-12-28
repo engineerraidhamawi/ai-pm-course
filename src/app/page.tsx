@@ -243,19 +243,19 @@ function Course() {
         <div aria-hidden className="pointer-events-none absolute inset-0 opacity-40"
           style={{ backgroundImage: "radial-gradient(rgba(255,255,255,0.09) 1px, transparent 1px)", backgroundSize: "22px 22px" }}
         />
-        <div className="relative mx-auto max-w-6xl px-4 py-14 sm:px-6 sm:py-20">
+        <div className="relative mx-auto max-w-6xl px-4 pt-6 pb-10 sm:px-6">
           <div className="flex items-center gap-4">
             <img
               src="/course-logo.png"
               alt="AI-Powered Project Management logo"
-              className="h-16 w-16 flex-none rounded-2xl object-cover shadow-lg ring-1 ring-white/20 sm:h-20 sm:w-20"
+              className="h-16 w-16 flex-none rounded-2xl object-cover shadow-lg ring-1 ring-white/20 sm:h-16 sm:w-16"
             />
             <div className="inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[11px] font-semibold uppercase tracking-wider backdrop-blur">
               <Sparkles className="h-3 w-3" />
               Complete Course Curriculum
             </div>
           </div>
-          <h1 className="mt-5 max-w-3xl text-3xl font-extrabold leading-tight tracking-tight sm:text-5xl">
+          <h1 className="mt-5 max-w-3xl text-2xl font-extrabold leading-tight tracking-tight sm:text-4xl">
             {COURSE_META.title}
           </h1>
           <p className="mt-2 text-lg font-medium text-indigo-200 sm:text-xl">{COURSE_META.subtitle}</p>
@@ -268,7 +268,7 @@ function Course() {
             <StatCard value="10+" label="Hrs Saved / Week" />
           </div>
 
-          <div className="mt-8 flex flex-wrap items-center gap-3">
+          <div className="mt-4 flex flex-wrap items-center gap-3">
             {displayStudent ? (
               <>
                 <Button size="lg" onClick={openIntroduction} className="bg-white text-indigo-700 hover:bg-indigo-50">
@@ -293,7 +293,7 @@ function Course() {
           </div>
 
           {displayStudent && (
-            <div className="mt-8 max-w-md rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur">
+            <div className="mt-4 max-w-md rounded-xl border border-white/20 bg-white/10 p-4 backdrop-blur">
               <div className="mb-2 flex items-center justify-between text-xs">
                 <span className="font-semibold uppercase tracking-wider text-indigo-200">Your overall progress</span>
                 <span className="font-bold text-white">{completedCount}/{totalModules} · {overallPct}%</span>
@@ -324,9 +324,9 @@ function Course() {
         </div>
       </section>
 
-      <section className="mx-auto -mt-6 max-w-6xl px-4 sm:px-6">
+      <section className="mx-auto -mt-4 max-w-6xl px-4 sm:px-6">
         <Card className="border-slate-200 shadow-sm">
-          <CardContent className="grid grid-cols-2 gap-4 p-5 sm:grid-cols-4 sm:p-6">
+          <CardContent className="grid grid-cols-2 gap-4 p-5 sm:grid-cols-4 p-4">
             <MiniMeta icon={<BookOpen className="h-4 w-4" />} label="Duration" value={COURSE_META.duration} />
             <MiniMeta icon={<Layers className="h-4 w-4" />} label="Format" value="Self-paced or instructor-led" />
             <MiniMeta icon={<Target className="h-4 w-4" />} label="Prerequisites" value="None required" />
@@ -335,7 +335,7 @@ function Course() {
         </Card>
       </section>
 
-      <section id="introduction" className="mx-auto max-w-6xl px-4 py-10 sm:px-6">
+      <section id="introduction" className="mx-auto max-w-6xl px-4 py-5 sm:px-6">
         <div className="mb-4">
           <p className="text-xs font-bold uppercase tracking-wider text-amber-600">Start Here</p>
           <h2 className="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">Before You Start — Course Orientation</h2>
@@ -343,7 +343,7 @@ function Course() {
         </div>
         <button
           onClick={openIntroduction}
-          className="group block w-full rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-5 text-left shadow-sm transition hover:border-amber-300 hover:shadow-md sm:p-6"
+          className="group block w-full rounded-2xl border border-amber-200 bg-gradient-to-br from-amber-50 to-white p-5 text-left shadow-sm transition hover:border-amber-300 hover:shadow-md p-4"
         >
           <div className="flex items-start gap-4">
             <div className="grid h-12 w-12 flex-none place-items-center rounded-xl bg-gradient-to-br from-amber-500 to-orange-500 text-white shadow">
@@ -371,7 +371,7 @@ function Course() {
 
       <section id="overview" className="mx-auto max-w-6xl px-4 py-6 sm:px-6">
         <SectionTitle eyebrow="Course Overview" title="Everything you need to know before you begin" />
-        <div className="grid gap-6 lg:grid-cols-3">
+        <div className="grid gap-4 lg:grid-cols-3">
           <Card className="lg:col-span-2">
             <CardHeader><CardTitle className="text-base">Core Objective</CardTitle></CardHeader>
             <CardContent className="text-sm leading-relaxed text-slate-700">{COURSE_META.coreObjective}</CardContent>
@@ -381,7 +381,7 @@ function Course() {
             <CardContent className="text-sm leading-relaxed text-slate-700">{COURSE_META.audience}</CardContent>
           </Card>
         </div>
-        <Card className="mt-6">
+        <Card className="mt-4">
           <CardHeader><CardTitle className="text-base">Instructional Approach</CardTitle></CardHeader>
           <CardContent>
             <ul className="grid gap-2 sm:grid-cols-2">
@@ -397,7 +397,7 @@ function Course() {
       </section>
 
       <section id="outcomes" className="border-y border-slate-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6">
           <SectionTitle eyebrow="Learning Outcomes" title="By the end of this course, learners will be able to…" />
           <div className="grid gap-3 sm:grid-cols-2">
             {LEARNING_OUTCOMES.map((o, i) => (
@@ -410,7 +410,7 @@ function Course() {
         </div>
       </section>
 
-      <section id="modules" className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <section id="modules" className="mx-auto max-w-6xl px-4 py-5 sm:px-6">
         <SectionTitle
           eyebrow="Curriculum"
           title={`${totalModules} modules across ${PARTS.length} parts`}
@@ -418,7 +418,7 @@ function Course() {
         />
 
         {/* Search & Filter Bar */}
-        <div className="mb-8 space-y-3">
+        <div className="mb-4 space-y-3">
           <div className="relative">
             <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-slate-400" />
             <Input
@@ -494,9 +494,9 @@ function Course() {
       </section>
 
       <section id="resources" className="border-y border-slate-200 bg-white">
-        <div className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+        <div className="mx-auto max-w-6xl px-4 py-5 sm:px-6">
           <SectionTitle eyebrow="Resources" title="Tools and expected time savings" />
-          <div className="grid gap-6 lg:grid-cols-2">
+          <div className="grid gap-4 lg:grid-cols-2">
             <Card>
               <CardHeader>
                 <CardTitle className="flex items-center gap-2 text-base">
@@ -537,7 +537,7 @@ function Course() {
         </div>
       </section>
 
-      <section id="takeaways" className="mx-auto max-w-6xl px-4 py-12 sm:px-6">
+      <section id="takeaways" className="mx-auto max-w-6xl px-4 py-5 sm:px-6">
         <SectionTitle eyebrow="Final Takeaways" title="By completing this course, learners will:" />
         <div className="grid gap-3 sm:grid-cols-2">
           {FINAL_TAKEAWAYS.map((t, i) => (
@@ -549,11 +549,11 @@ function Course() {
         </div>
       </section>
 
-      <section className="mx-auto max-w-6xl px-4 pb-16 sm:px-6">
+      <section className="mx-auto max-w-6xl px-4 pb-6 sm:px-6">
         <Card className="overflow-hidden border-0 bg-gradient-to-br from-indigo-600 to-sky-600 text-white shadow-md">
-          <CardContent className="flex flex-col items-center gap-4 p-8 text-center sm:p-12">
+          <CardContent className="flex flex-col items-center gap-4 p-4 text-center p-4">
             <Trophy className="h-10 w-10 text-amber-300" />
-            <h2 className="text-2xl font-bold sm:text-3xl">Ready to become an AI-powered project manager?</h2>
+            <h2 className="text-2xl font-bold text-2xl">Ready to become an AI-powered project manager?</h2>
             <p className="max-w-xl text-sm text-indigo-100">
               Enroll once and resume from any device. Your progress is saved automatically so you can pick up exactly where you left off.
             </p>
@@ -660,7 +660,7 @@ function MiniMeta({ icon, label, value }: { icon: React.ReactNode; label: string
 
 function SectionTitle({ eyebrow, title, sub }: { eyebrow: string; title: string; sub?: string }) {
   return (
-    <div className="mb-6">
+    <div className="mb-4">
       <p className="text-xs font-bold uppercase tracking-wider text-indigo-600">{eyebrow}</p>
       <h2 className="mt-1 text-xl font-bold text-slate-900 sm:text-2xl">{title}</h2>
       {sub && <p className="mt-1 text-sm text-slate-500">{sub}</p>}
@@ -671,7 +671,7 @@ function SectionTitle({ eyebrow, title, sub }: { eyebrow: string; title: string;
 function Footer() {
   return (
     <footer className="mt-auto bg-slate-900 text-slate-400">
-      <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 py-8 text-center sm:px-6">
+      <div className="mx-auto flex max-w-6xl flex-col items-center gap-3 px-4 py-5 text-center sm:px-6">
         <img
           src="/course-logo.png"
           alt="AI-Powered Project Management logo"
